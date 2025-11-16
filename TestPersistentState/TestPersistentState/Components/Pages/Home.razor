@@ -1,0 +1,13 @@
+﻿@using TestPersistentState.Client.Components
+
+@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<h1>Testing [PersistentState]</h1>
+
+
+<MyComponent 
+    @key="@("my-key")"
+    @rendermode="RenderMode.InteractiveWebAssembly"/>
+

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TestPersistentState/TestPersistentState.Client/TestPersistentState.Client.csproj" />
+  <Project Path="TestPersistentState/TestPersistentState/TestPersistentState.csproj" />
+</Solution>

@@ -1,0 +1,98 @@
+﻿@using TestPersistentState.Client.Services
+
+<div>
+    <h4>The number values are:</h4>
+
+    <br />
+
+    <p>AllowUpdates = true, RestoreBehavior = RestoreBehavior.Default</p>
+    <ul>
+        <li><b>@string.Join(", ", MyService.MyNumbers_True_Default)</b></li>
+    </ul>
+
+    <br />
+
+    <p>AllowUpdates = true, RestoreBehavior = RestoreBehavior.SkipInitialValue</p>
+    <ul>
+        <li><b>@string.Join(", ", MyService.MyNumbers_True_SkipInitialValue)</b></li>
+    </ul>
+
+    <br />
+
+    <p>AllowUpdates = true, RestoreBehavior = RestoreBehavior.SkipLastSnapshot</p>
+    <ul>
+        <li><b>@string.Join(", ", MyService.MyNumbers_True_SkipLastSnapshot)</b></li>
+    </ul>
+
+    <br />
+
+    <p>AllowUpdates = false, RestoreBehavior = RestoreBehavior.Default</p>
+    <ul>
+        <li><b>@string.Join(", ", MyService.MyNumbers_False_Default)</b></li>
+    </ul>
+
+    <br />
+
+    <p>AllowUpdates = false, RestoreBehavior = RestoreBehavior.SkipInitialValue</p>
+    <ul>
+        <li><b>@string.Join(", ", MyService.MyNumbers_False_SkipInitialValue)</b></li>
+    </ul>
+
+    <br />
+
+    <p>AllowUpdates = false, RestoreBehavior = RestoreBehavior.SkipLastSnapshot</p>
+    <ul>
+        <li><b>@string.Join(", ", MyService.MyNumbers_False_SkipLastSnapshot)</b></li>
+    </ul>
+
+    <br />
+
+
+    <button @onclick="SetNumbers">
+        Change the numbers
+    </button>
+</div>
+
+@code {
+    [Inject]
+    public IMyService MyService { get; set; }
+
+    private Random _rand = new Random();
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        var hash = MyService.GetHashCode();
+
+        MyService.MyNumbers_True_Default ??= GetRandomNumbers();
+        MyService.MyNumbers_True_SkipInitialValue ??= GetRandomNumbers();
+        MyService.MyNumbers_True_SkipLastSnapshot ??= GetRandomNumbers();
+        MyService.MyNumbers_False_Default ??= GetRandomNumbers();
+        MyService.MyNumbers_False_SkipInitialValue ??= GetRandomNumbers();
+        MyService.MyNumbers_False_SkipLastSnapshot ??= GetRandomNumbers();
+
+    }
+
+    private void SetNumbers()
+    {
+        MyService.MyNumbers_True_Default = GetRandomNumbers();
+        MyService.MyNumbers_True_SkipInitialValue = GetRandomNumbers();
+        MyService.MyNumbers_True_SkipLastSnapshot = GetRandomNumbers();
+        MyService.MyNumbers_False_Default = GetRandomNumbers();
+        MyService.MyNumbers_False_SkipInitialValue = GetRandomNumbers();
+        MyService.MyNumbers_False_SkipLastSnapshot = GetRandomNumbers();
+    }
+
+    private List<int> GetRandomNumbers()
+    {
+        return new List<int>()
+            {
+                _rand.Next(0, 100),
+                _rand.Next(0, 100),
+                _rand.Next(0, 100),
+                _rand.Next(0, 100)
+            };
+    }
+
+}
